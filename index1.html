@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akash Creation | LED Sign Maker</title>
+<meta name="description" content="Akash Creation - LED Sign Boards, 3D Letters, ACP Sign Boards, Name Plates, Neon Signs and Printing Solutions.">
+<style>
+:root{
+ --bg:#08090b;--bg2:#111216;--card:#17181d;--line:#2b2d35;
+ --orange:#ff8400;--red:#ef2027;--white:#f8f8fa;--muted:#a8abb5;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white)}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,92%);margin:auto}
+nav{height:76px;position:sticky;top:0;z-index:50;background:rgba(8,9,11,.92);backdrop-filter:blur(14px);border-bottom:1px solid #25262c}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:21px;font-weight:950;letter-spacing:.6px}.logo span{color:var(--orange)}
+.links{display:flex;gap:26px;color:#d4d4d8;font-size:14px}
+.links a:hover{color:var(--orange)}
+.button{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:9px;font-weight:800;transition:.2s}
+.button:hover{transform:translateY(-2px)}.primary{background:var(--orange);color:#111}.dark{border:1px solid #3b3c43;background:#15161a}
+.hero{min-height:700px;display:flex;align-items:center;position:relative;overflow:hidden;background:
+radial-gradient(circle at 82% 25%,rgba(255,132,0,.18),transparent 24%),
+radial-gradient(circle at 12% 80%,rgba(239,32,39,.11),transparent 25%),
+linear-gradient(125deg,#08090b,#12100e 58%,#09090b)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;padding:80px 0}
+.badge{display:inline-block;color:var(--orange);font-size:13px;font-weight:900;letter-spacing:2px;border:1px solid #5a3c17;padding:9px 12px;border-radius:30px}
+h1{font-size:clamp(52px,7vw,90px);line-height:.92;margin:20px 0;font-weight:950;letter-spacing:-2px}
+.red{color:var(--red)}.orange{color:var(--orange)}
+.hero p{color:var(--muted);font-size:18px;line-height:1.7;max-width:650px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-card{background:#101115;border:1px solid #33343a;border-radius:22px;padding:18px;box-shadow:0 30px 80px #0009}
+.board{min-height:420px;border-radius:15px;padding:38px 30px;background:linear-gradient(145deg,#202126,#090a0c);border:1px solid #383941;display:flex;flex-direction:column;justify-content:center;box-shadow:inset 0 0 70px #0007}
+.board .led{font-size:70px;font-weight:950;color:var(--red);text-shadow:0 7px 0 #5d0b0e}
+.board .maker{font-size:42px;font-weight:950;color:var(--orange)}
+.board .name{font-size:42px;font-weight:950;margin-top:18px}
+.board .num{margin-top:26px;color:var(--orange);font-size:25px;font-weight:900}
+section{padding:90px 0}.eyebrow{text-align:center;color:var(--orange);font-size:13px;font-weight:900;letter-spacing:2px}
+.title{text-align:center;font-size:42px;margin:12px 0}.subtitle{text-align:center;color:var(--muted);line-height:1.6;max-width:720px;margin:0 auto 45px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.service{background:linear-gradient(145deg,#191a20,#121318);border:1px solid var(--line);border-radius:16px;padding:27px;min-height:210px}
+.service:hover{border-color:var(--orange);transform:translateY(-4px);transition:.25s}
+.icon{font-size:32px}.service h3{font-size:20px;margin:18px 0 10px}.service p{color:var(--muted);line-height:1.6}
+.showcase{background:#101115}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.work{height:260px;border-radius:16px;border:1px solid #383941;padding:25px;display:flex;align-items:flex-end;font-size:24px;font-weight:900;position:relative;overflow:hidden;background:linear-gradient(145deg,#2a1b0d,#0d0e12)}
+.work:nth-child(2n){background:linear-gradient(145deg,#202126,#090a0c)}.work:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,132,0,.28),transparent 32%)}.work span{position:relative;color:#fff}.work b{color:var(--orange)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-card{background:#17181d;border:1px solid var(--line);padding:35px;border-radius:18px}
+.about-card p{color:var(--muted);line-height:1.8}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}.check{background:#101115;border:1px solid #292a30;border-radius:10px;padding:15px}
+.contact{background:linear-gradient(120deg,#1d1308,#0b0c0e)}.contact-box{background:#111216;border:1px solid #363740;border-radius:22px;padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.phone{font-size:36px;font-weight:950;color:var(--orange);margin:14px 0}.small{color:var(--muted);line-height:1.7}
+footer{padding:30px 0;border-top:1px solid #27282e;color:#999;text-align:center}
+.whatsapp{position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#06140a;padding:15px 20px;border-radius:50px;font-weight:900;box-shadow:0 10px 30px #0008}
+@media(max-width:850px){.links{display:none}.hero-grid,.about,.contact-box{grid-template-columns:1fr}.services,.gallery{grid-template-columns:repeat(2,1fr)}.hero{min-height:auto}}
+@media(max-width:540px){.services,.gallery,.checks{grid-template-columns:1fr}.title{font-size:34px}.board{min-height:320px}.board .led{font-size:55px}.board .maker,.board .name{font-size:30px}}
+</style>
+</head>
+<body>
+<nav><div class="container nav">
+ <div class="logo">AKASH <span>CREATION</span></div>
+ <div class="links"><a href="#home">Home</a><a href="#services">Services</a><a href="#work">Our Work</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+ <a class="button primary" href="tel:9156582343">📞 Call Now</a>
+</div></nav>
+
+<header class="hero" id="home"><div class="container hero-grid">
+ <div>
+  <div class="badge">PREMIUM SIGNAGE & BRANDING SOLUTIONS</div>
+  <h1><span class="red">LED</span><br><span class="orange">SIGN MAKER</span><br>AKASH CREATION</h1>
+  <p>We create professional, attractive and customized signage for shops, offices and businesses — from LED boards and 3D letters to ACP boards, name plates and printing solutions.</p>
+  <div class="actions"><a class="button primary" href="tel:9156582343">📞 9156582343</a><a class="button dark" href="https://wa.me/919156582343">WhatsApp Us</a></div>
+ </div>
+ <div class="hero-card"><div class="board"><div class="led">LED</div><div class="maker">SIGN MAKER</div><div class="name">AKASH CREATION</div><div class="num">☎ 9156582343</div></div></div>
+</div></header>
+
+<section id="services"><div class="container">
+<div class="eyebrow">WHAT WE DO</div><h2 class="title">Our Services</h2><p class="subtitle">Professional signage and branding solutions designed to make your business stand out.</p>
+<div class="services">
+<div class="service"><div class="icon">💡</div><h3>LED Sign Boards</h3><p>Bright, modern and attractive illuminated signage for your business.</p></div>
+<div class="service"><div class="icon">🔤</div><h3>3D Letters</h3><p>Premium acrylic, SS and custom-built 3D lettering.</p></div>
+<div class="service"><div class="icon">🏢</div><h3>ACP Sign Boards</h3><p>Strong and professional outdoor signage solutions.</p></div>
+<div class="service"><div class="icon">🪧</div><h3>Name Plates</h3><p>Customized home, office and professional name plates.</p></div>
+<div class="service"><div class="icon">✨</div><h3>LED Neon Signs</h3><p>Creative illuminated signs for cafés, shops and interiors.</p></div>
+<div class="service"><div class="icon">🖨️</div><h3>Printing & Branding</h3><p>Visiting cards, banners, flex printing and promotional materials.</p></div>
+</div></div></section>
+
+<section class="showcase" id="work"><div class="container">
+<div class="eyebrow">PORTFOLIO</div><h2 class="title">Our Work & Samples</h2><p class="subtitle">This section is ready for photos of your real completed projects.</p>
+<div class="gallery">
+<div class="work"><span>PREMIUM <b>LED BOARDS</b></span></div>
+<div class="work"><span>CUSTOM <b>3D LETTERS</b></span></div>
+<div class="work"><span>MODERN <b>ACP SIGNAGE</b></span></div>
+<div class="work"><span>ELEGANT <b>NAME PLATES</b></span></div>
+<div class="work"><span>CREATIVE <b>NEON SIGNS</b></span></div>
+<div class="work"><span>BUSINESS <b>BRANDING</b></span></div>
+</div></div></section>
+
+<section id="about"><div class="container about">
+<div><div class="eyebrow" style="text-align:left">ABOUT US</div><h2 style="font-size:46px;margin:12px 0">Your Business Deserves to Be Seen.</h2>
+<p class="small">Akash Creation provides creative and customized signage solutions with a focus on attractive design, quality materials and professional finishing.</p>
+<div class="checks"><div class="check">✓ Custom Design</div><div class="check">✓ Quality Materials</div><div class="check">✓ Professional Finishing</div><div class="check">✓ Reliable Service</div></div></div>
+<div class="about-card"><h2>AKASH <span class="orange">CREATION</span></h2><p>LED Sign Boards<br>3D Letters<br>ACP Sign Boards<br>Name Plates<br>LED Neon Signs<br>Printing & Branding</p><a class="button primary" href="#contact">Get a Quote</a></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="container">
+<div class="eyebrow">CONTACT US</div><h2 class="title">Let's Create Something Great</h2>
+<div class="contact-box"><div><h3 style="font-size:28px">Akash Creation</h3><p class="small">Call or WhatsApp us and send your requirement, design idea or size details.</p><div class="phone">9156582343</div></div>
+<div><h3>Get Your Quote</h3><p class="small">Click below to contact us directly on WhatsApp.</p><div class="actions"><a class="button primary" href="https://wa.me/919156582343">WhatsApp Now</a><a class="button dark" href="tel:9156582343">Call Now</a></div></div>
+</div></div></section>
+
+<footer>© 2026 Akash Creation • All Rights Reserved</footer>
+<a class="whatsapp" href="https://wa.me/919156582343">WhatsApp</a>
+</body></html>
