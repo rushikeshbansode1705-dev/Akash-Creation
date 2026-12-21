@@ -755,3 +755,18 @@ body.lights-off .hv-front { box-shadow: 0 50px 100px -30px rgba(0,0,0,.95); }
   .hv-back { transform: rotate(-6deg) !important; }
   .hv-mid { transform: rotate(-3deg) !important; }
 }
+
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* Keeps rounded corners clean if your CSS has border-radius */
+}
+
+.brand-mark img.brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Use 'cover' if your logo fills a square/circle completely */
+  display: block;
+}
