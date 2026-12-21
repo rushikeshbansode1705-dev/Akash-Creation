@@ -206,12 +206,16 @@
     acp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1"/><path d="M5 10v10h14V10M9 20v-5h6v5"/></svg>',
     branding: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="10" r="3"/><path d="M14 9h4M14 13h4M6 17h12"/></svg>',
     custom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>',
+    glow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="10" rx="1.5"/><path d="M7 11h10M8 19h8M12 16v3M2 3l2 2M22 3l-2 2"/></svg>',
+    neon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17c0-6 3-10 5-10s2 4 0 6-1 4 2 4 6-5 6-10"/><circle cx="20" cy="5" r="1.5"/></svg>',
+    engrave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l7-7M14 4l6 6-8 8-6-6z"/><path d="M11 7l6 6"/></svg>',
+    gifts: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"/></svg>',
     print: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>'
   };
 
   const svcGrid = $("#servicesGrid");
   svcGrid.innerHTML = D.services.map((s, i) => {
-    const filter = s.filter || s.id;
+    const filter = s.filter === null ? null : (s.filter || s.id);
     const msg = `Hi Akash Creation, I'd like to enquire about ${s.title}. Please share details.`;
     return `
       <article class="svc reveal" style="--d:${i % 3}">
@@ -221,7 +225,7 @@
         <div class="svc-tags">${s.tags.map((t) => `<span>${t}</span>`).join("")}</div>
         <div class="svc-actions">
           <a class="btn btn-gold btn-sm" href="${waLink(msg)}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Inquire about this</a>
-          <button class="btn btn-ghost btn-sm" data-see="${filter}">See examples</button>
+          ${filter ? `<button class="btn btn-ghost btn-sm" data-see="${filter}">See examples</button>` : ""}
         </div>
       </article>`;
   }).join("");
@@ -523,8 +527,7 @@
   form.addEventListener("submit", (e) => e.preventDefault());
 
   /* ---------------- Visit: address, directions, map ---------------- */
-  const addrQ = encodeURIComponent(B.address);
-  $("#directionsLink").href = `https://www.google.com/maps/dir/?api=1&destination=${addrQ}`;
+  $("#directionsLink").href = `https://www.google.com/maps/dir/?api=1&destination=${B.mapCoords}`;
 
   $("#copyAddress").addEventListener("click", async (e) => {
     const ok = await copyText(`${B.name}, ${B.address}`);
@@ -543,7 +546,7 @@
     if (mapLoaded) return;
     mapLoaded = true;
     const iframe = document.createElement("iframe");
-    iframe.src = `https://maps.google.com/maps?q=${addrQ}&z=16&output=embed`;
+    iframe.src = `https://maps.google.com/maps?q=${B.mapCoords}&z=17&output=embed`;
     iframe.title = "Map showing Akash Creation, Kharadi, Pune";
     iframe.loading = "lazy";
     iframe.referrerPolicy = "no-referrer-when-downgrade";

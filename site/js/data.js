@@ -14,8 +14,8 @@ window.AC_DATA = {
     phoneSecondaryRaw: "+917499887637",
     whatsapp: "917499887637",
     address: "Thite Wasti, Bank of Baroda Lane, Chitragar Chowk, Kharadi, Pune 411014",
-    landmark: "Near Galaxy One Tower, Grant Rd, Kharadi, Pune, Maharashtra 411014",
-    mapShareUrl: "https://share.google/3uWDFvKm0BDoaHSmH",
+    mapShareUrl: "https://maps.app.goo.gl/D6Vy3VTjqoJQjXmY9",
+    mapCoords: "18.5456640,73.9391100",
     // Opening hours, IST. 0 = Sunday … 6 = Saturday. null = closed.
     hours: { 0: null, 1: [10, 22], 2: [10, 22], 3: [10, 22], 4: [10, 22], 5: [10, 22], 6: [10, 22] }
   },
@@ -36,30 +36,48 @@ window.AC_DATA = {
     },
     {
       id: "3d", num: "02", title: "3D Letters",
-      text: "Acrylic, mirror and metal-finish letters cut and built up with real depth, for facades and reception walls.",
+      text: "Acrylic, mirror and metal-finish letters built up with real depth, for facades and reception walls.",
       tags: ["Acrylic", "Mirror finish", "Raised logos"]
     },
     {
-      id: "acp", num: "03", title: "ACP Cladding",
-      text: "Aluminium composite panel fascias and full shopfront cladding, finished with your brand colours and lettering.",
+      id: "acp", num: "03", title: "ACP Paneling",
+      text: "Aluminium composite panel fascias and full shopfront paneling, finished with your brand colours and lettering.",
       tags: ["Fascia boards", "Full shopfronts", "Outdoor"]
     },
     {
-      id: "branding", num: "04", title: "Office & Interior Branding",
-      text: "Reception logos, feature walls and indoor signage that carry your brand inside the space.",
-      tags: ["Reception logos", "Feature walls", "Indoor"],
-      filter: "3d"
+      id: "glow", num: "04", title: "Glow Sign Boards",
+      text: "Backlit glow sign boards that light up your shop name evenly, day and night, at a budget-friendly price.",
+      tags: ["Backlit", "Shop boards", "Budget-friendly"],
+      filter: "led"
     },
     {
-      id: "custom", num: "05", title: "Custom Fabrication",
-      text: "Marquee bulb letters, laser-cut backlit panels and one-off pieces built in our own workshop.",
-      tags: ["Marquee letters", "Laser-cut", "One-off builds"]
+      id: "neon", num: "05", title: "Neon Sign Boards",
+      text: "Custom neon signs in your choice of words, logo and colour, for shopfronts, cafes, events and interiors.",
+      tags: ["Custom neon", "Logos & text", "Indoor / outdoor"],
+      filter: "led"
     },
     {
-      id: "print", num: "06", title: "Printed & Glow Boards",
-      text: "Printed flex and backlit glow boards for menus, product walls and budget-friendly shop signs.",
-      tags: ["Flex print", "Glow boards", "Menu boards"],
+      id: "print", num: "06", title: "Flex Printing",
+      text: "Printed flex banners and boards for shop signs, menus, promotions and events.",
+      tags: ["Flex banners", "Menu boards", "Promotions"],
       filter: "custom"
+    },
+    {
+      id: "engrave", num: "07", title: "Carving & Engraving",
+      text: "Carved and engraved names, logos and patterns for name plates, panels and decorative pieces.",
+      tags: ["Carving", "Engraving", "Name plates"],
+      filter: "custom"
+    },
+    {
+      id: "gifts", num: "08", title: "Customised Gifts",
+      text: "Personalised gifts made with your name, logo or message, for occasions, clients and corporate events.",
+      tags: ["Personalised", "Corporate gifts", "Occasions"],
+      filter: null
+    },
+    {
+      id: "custom", num: "09", title: "Custom Signage & Fabrication",
+      text: "Office branding, marquee bulb letters, decorative panels and one-off pieces built in our own workshop.",
+      tags: ["Office branding", "Marquee letters", "One-off builds"]
     }
   ],
 
