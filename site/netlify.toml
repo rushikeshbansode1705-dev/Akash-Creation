@@ -2,16 +2,16 @@
 # Redirects live in site/_redirects
 
 [build]
-  publish = "."
+  publish = "site"
   command = ""
 
 # Send the Netlify subdomain to the real domain (avoids duplicate content in Google)
 [[redirects]]
-  from = "https://akash-creations.netlify.app/*"
+  from = "/*"
   to = "https://akashcreation.com/:splat"
   status = 301
   force = true
-
+  conditions = {Host = ["akash-creations.netlify.app"]}
 # Security headers for every page
 [[headers]]
   for = "/*"
