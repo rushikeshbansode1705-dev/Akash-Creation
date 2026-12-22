@@ -2,7 +2,7 @@
 # Redirects live in site/_redirects
 
 [build]
-  publish = "site"
+  publish = "."
   command = ""
 
 # Send the Netlify subdomain to the real domain (avoids duplicate content in Google)
