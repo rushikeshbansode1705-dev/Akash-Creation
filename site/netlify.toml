@@ -1,17 +1,18 @@
 # Netlify configuration for akashcreation.com
-# Redirects live in site/_redirects
+# Additional path/domain rules live in site/_redirects
 
 [build]
-  publish = "site"
+  publish = "."
   command = ""
 
-# Send the Netlify subdomain to the real domain (avoids duplicate content in Google)
+# Send the Netlify subdomain to the primary domain (avoids duplicate content in Google)
 [[redirects]]
   from = "/*"
   to = "https://akashcreation.com/:splat"
   status = 301
   force = true
-  conditions = {Host = ["akash-creations.netlify.app"]}
+  conditions = { Host = ["akash-creations.netlify.app"] }
+
 # Security headers for every page
 [[headers]]
   for = "/*"
