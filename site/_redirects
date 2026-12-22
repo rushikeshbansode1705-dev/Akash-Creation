@@ -1,0 +1,10 @@
+# Force the primary domain (HTTPS, no www) so Google sees one canonical URL
+http://akashcreation.com/*       https://akashcreation.com/:splat  301!
+http://www.akashcreation.com/*   https://akashcreation.com/:splat  301!
+https://www.akashcreation.com/*  https://akashcreation.com/:splat  301!
+
+# Old/alternate paths to the home page
+/index.html   /   301
+
+# Unknown URLs fall back to the home page (single-page site)
+/*   /   404
